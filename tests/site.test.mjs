@@ -40,13 +40,13 @@ test("opens as a personal BBS with a welcome bulletin and working main menu", as
   assert.doesNotMatch(shell, /Logoff \/ external links|does not create an account or session/);
 });
 
-test("presents all eight real projects as topics across three project areas", async () => {
+test("presents all nine real projects as topics across three project areas", async () => {
   const page = await readFile(new URL("app/page.tsx", root), "utf8");
 
   const boardsBlock = page.match(/const boardAreas: BoardArea\[\] = \[([\s\S]*?)\n\];/)?.[1];
   const topicsBlock = page.match(/const boardTopics: BoardTopic\[\] = \[([\s\S]*?)\n\];/)?.[1];
   assert.equal(boardsBlock?.match(/title:/g)?.length, 3);
-  assert.equal(topicsBlock?.match(/title:/g)?.length, 8);
+  assert.equal(topicsBlock?.match(/title:/g)?.length, 9);
 
   assert.match(page, /Learning \+ curriculum/);
   assert.match(page, /Classroom media/);
@@ -59,6 +59,10 @@ test("presents all eight real projects as topics across three project areas", as
   assert.match(page, /That Movie Night Life/);
   assert.match(page, /href: "https:\/\/movienight\.awzone\.com\/"/);
   assert.match(page, /The House with the Pink Door/);
+  assert.match(page, /Jam Companion/);
+  assert.match(page, /companion to the community jams library/);
+  assert.match(page, /href: "https:\/\/jam\.awzone\.com\/"/);
+  assert.doesNotMatch(page, /jam-companion\.vercel\.app/);
   assert.match(page, /Henry's Habitat/);
   assert.match(page, /status: "Private project"/);
   assert.match(page, /label: "View source"/);
