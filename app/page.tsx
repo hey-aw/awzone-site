@@ -166,6 +166,21 @@ const boardTopics: BoardTopic[] = [
     ],
   },
   {
+    slug: "jam-companion",
+    board: "side-projects",
+    status: "Live app",
+    title: "Jam Companion",
+    summary:
+      "A companion to the community jams library for live playing, built to help musicians weave techniques and theory into a fun, easy flow.",
+    resources: [
+      {
+        href: "https://jam.awzone.com/",
+        label: "Open Jam Companion",
+        external: true,
+      },
+    ],
+  },
+  {
     slug: "henrys-habitat",
     board: "side-projects",
     status: "Private project",
